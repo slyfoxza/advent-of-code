@@ -24,18 +24,39 @@ def python_y2026_d03():
             height += 1
 
     n_squares = 0
-    for length in range(1, width):
-        for x in range(0, width - length):
-            for y in range(0, height - length):
-                if finput[y * width + x] != '#':
-                    continue
+    n_rot_squares = 0
+    for y1 in range(0, height):
+        for x1 in range(0, width):
+            i1 = y1 * width + x1
+            if finput[i1] != '#':
+                continue
 
-                if finput[y * width + x + length] == '#' and \
-                        finput[(y + length) * width + x] == '#' and \
-                        finput[(y + length) * width + x + length] == '#':
-                    n_squares += 1
+            for y2 in range(y1, height):
+                for x2 in range(x1, width):
+                    i2 = y2 * width + x2
+                    if finput[i2] != '#':
+                        continue
 
-    return (n_squares, 0)
+                    dx, dy = x2 - x1, y2 - y1
+                    if dx == 0:
+                        continue
+                    dx2, dy2 = -dy, dx
+
+                    x3, y3 = x1 + dx2, y1 + dy2
+                    x4, y4 = x2 + dx2, y2 + dy2
+
+                    if x3 < 0 or x3 >= width or y3 < 0 or y3 >= height:
+                        continue
+                    if x4 < 0 or x4 >= width or y4 < 0 or y4 >= height:
+                        continue
+                    i3 = y3 * width + x3
+                    i4 = y4 * width + x4
+                    if finput[i3] == '#' and finput[i4] == '#':
+                        n_rot_squares += 1
+                        if dy == 0:
+                            n_squares += 1
+
+    return (n_squares, n_rot_squares)
 
 if __name__ == '__main__':
     print(*python_y2026_d03())
