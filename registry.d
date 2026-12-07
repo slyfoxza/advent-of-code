@@ -274,7 +274,7 @@ class LuaSolution : Solution {
 
 	shared static this() {
 		lua = luaL_newstate();
-		luaL_openlibs(lua);
+		luaL_openselectedlibs(lua, ~0, 0);
 	}
 
 	this(string filename, string name = "Lua") {

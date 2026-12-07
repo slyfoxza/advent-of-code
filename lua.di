@@ -33,4 +33,4 @@ int lua_type(Lua, int);
 
 int luaL_loadfilex(Lua, const char*, const char*);
 Lua luaL_newstate();
-void luaL_openlibs(Lua);
+void luaL_openselectedlibs(Lua, int, int);
