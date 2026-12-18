@@ -1,4 +1,4 @@
-# Copyright 2025 Philip Cronje
+# Copyright 2025-2026 Philip Cronje
 #
 # This file is part of my Advent of Code solution repository. It is free software: you can
 # redistribute it and/or modify it under the terms of the GNU General Public License as published by
@@ -21,9 +21,10 @@ project(
   meson_version : '>=1.3.0'
 )
 rust_lib = static_library('advent-of-rust', 'aoc_rs.rs', rust_abi : 'c')
+python_dependency = dependency('python3-embed')
 executable(
   'advent-of-code',
-  'main.d', 'aoc.d', 'python.c', 'registry.d',
+  'main.d', 'aoc.d', 'python.c', 'python.cpp', 'registry.d',
   'y2015/d01/d.d', 'y2015/d01/c.c', 'y2015/d01/cpp.cpp',
   'y2015/d02/d.d', 'y2015/d02/c.c', 'y2015/d02/cpp.cpp',
   'y2015/d03/d.d', 'y2015/d03/c.c', 'y2015/d03/cpp.cpp',
@@ -40,7 +41,7 @@ executable(
   'y2025/d10/d.d',
   'y2025/d11/d.d',
   'y2025/d12/d.d',
-  dependencies : [dependency('guile-3.0'), dependency('lua'), dependency('python3-embed')],
+  dependencies : [dependency('guile-3.0'), dependency('lua'), python_dependency],
   link_args : [
     run_command(
       'find', '/usr/lib64/dotnet', '-path', '*/10.*', '-name', 'libnethost.a',
@@ -50,3 +51,11 @@ executable(
   ],
   link_with : rust_lib
 )
+
+test_python = executable(
+  'test_python',
+  'test_python.d', 'python.cpp',
+  dependencies : [python_dependency],
+  d_unittest: true
+)
+test('python', test_python)

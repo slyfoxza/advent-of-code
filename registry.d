@@ -1,4 +1,4 @@
-/* Copyright 2025 Philip Cronje
+/* Copyright 2025-2026 Philip Cronje
  *
  * This file is part of my Advent of Code solution repository. It is free software: you can
  * redistribute it and/or modify it under the terms of the GNU General Public License as published
@@ -326,22 +326,20 @@ class LuaSolution : Solution {
 	}
 }
 
+extern (C++, PyInit) {
+	nothrow bool initialize();
+	nothrow const(char*) errorMessage();
+	nothrow void finalize();
+}
+
 class PythonSolution : Solution {
 	private string funcName;
 	private string modulePath;
 
 	shared static this() {
-		auto pyConfig = aoc_alloc_pyconfig();
-		PyConfig_InitIsolatedConfig(pyConfig);
-		Py_InitializeFromConfig(pyConfig);
-		// TODO: Should check the PyStatus here
-		PyConfig_Clear(pyConfig);
-		free(pyConfig);
-
-		auto sysPath = PySys_GetObject("path");
-		auto path = PyUnicode_FromString(getcwd().toStringz);
-		PyList_Append(sysPath, path);
-		Py_DecRef(path);
+		if (!PyInit.initialize()) {
+			throw new Exception(PyInit.errorMessage().fromStringz().idup);
+		}
 	}
 
 	this(ushort year, ubyte day, string name = "Python") {
@@ -410,7 +408,7 @@ class PythonSolution : Solution {
 	}
 
 	shared static ~this() {
-		Py_Finalize();
+		PyInit.finalize();
 	}
 }
 

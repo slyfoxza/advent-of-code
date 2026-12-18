@@ -13,12 +13,6 @@
  * not, see <https://www.gnu.org/licenses/>. */
 #include <Python.h>
 
-/* Bit of a hack to not have to specify the exact PyConfig structure in D: allocate the structure
- * on the heap, which lets us pass it around as a pointer and ignore the actual struct layout. */
-PyConfig* aoc_alloc_pyconfig() {
-	return malloc(sizeof(PyConfig));
-}
-
 // Wrap Python functions implemented as macros
 
 int aoc_pylong_check(PyObject* p) {
